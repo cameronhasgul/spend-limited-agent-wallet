@@ -4,8 +4,6 @@
 
 🏆 **4th place, $1,000 prize** · Canton hackathon, track D1 · Team project
 
-**Built with:** Daml · Canton · Python · MCP · HTML/JS
-
 The answer everywhere right now is to give the agent a hot key. If the agent is
 tricked, or simply wrong, there is nothing between it and the money. In May 2026
 a Morse-code-encoded instruction talked an AI trading bot into draining about
@@ -14,6 +12,20 @@ $150k; the safety layer decoded the message and then obeyed it.
 The model cannot be the last line of defence. So the limit does not live in the
 model, and it does not live in our backend either. It lives in a Daml contract on
 Canton. The agent can attempt anything it likes; the ledger decides.
+
+## Tech stack
+
+```mermaid
+flowchart LR
+    U[Web page<br/>HTML, CSS, JavaScript] --> S[Backend<br/>Python]
+    L[Any LLM] --> M[MCP server<br/>Python, FastMCP]
+    M --> S
+    A[Spending agent<br/>Python] --> C
+    S --> C[Ledger API<br/>Canton DevNet]
+    C --> D[Spending rules<br/>Daml smart contract]
+```
+
+The backend uses only Python's standard library.
 
 ## What is enforced, and where
 
@@ -47,8 +59,11 @@ From one autonomous agent run against the live ledger:
 
 ## Running it
 
+You need your own Canton DevNet credentials. The shared ones from the hackathon
+aren't included.
+
 ```bash
-git pull
+cp .env.example .env    # then fill in C8_CLIENT_SECRET
 ./run.sh
 ```
 
@@ -80,7 +95,7 @@ python3 demo/balance.py --offers   # also lists transfers awaiting acceptance
 The Daml rules and their tests, no node or network needed:
 
 ```bash
-export JAVA_HOME=/opt/homebrew/opt/openjdk@17    # NOT 21; only 17 is installed
+export JAVA_HOME=/opt/homebrew/opt/openjdk@17    # Java 17, not 21
 export PATH="$HOME/.daml/bin:$JAVA_HOME/bin:$PATH"
 cd proj && daml build && daml test
 ```

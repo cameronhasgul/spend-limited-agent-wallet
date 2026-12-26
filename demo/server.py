@@ -7,7 +7,6 @@ Keycloak secret, so every ledger call goes through here.
 It REUSES c8lab.py (toolkit README: "Import it, do not just use the CLI").
 c8lab reads config from env at import time, so load DevNet env first:
 
-    cd /Users/akq/daml-hackathon-team1
     set -a && source .env && set +a
     python3 demo/server.py
 

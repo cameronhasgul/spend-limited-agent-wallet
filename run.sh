@@ -12,9 +12,8 @@ cd "$(dirname "$0")"
 fail() { printf '\n  %s\n\n' "$*" >&2; exit 1; }
 
 # --- credentials -----------------------------------------------------------
-[ -f .env ] || fail "No .env in $(pwd). It is committed to this repo, so a plain
-  'git pull' should give you one. If it is still missing, copy .env.example to
-  .env and ask the team for C8_CLIENT_SECRET."
+[ -f .env ] || fail "No .env in $(pwd). Copy .env.example to .env and
+  fill in your own C8_CLIENT_SECRET."
 
 set -a; . ./.env; set +a
 
@@ -41,7 +40,7 @@ else
   printf '\n'
   fail "Could not get a token from $C8_IDP.
   Either the secret in .env is stale, or you are offline.
-  Ask the team for a current C8_CLIENT_SECRET."
+  Check C8_CLIENT_SECRET in .env."
 fi
 
 if OFFSET=$(curl -s -m 20 "$C8_BASE/v2/state/ledger-end" \
